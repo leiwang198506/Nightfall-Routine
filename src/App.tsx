@@ -118,13 +118,13 @@ export default function App() {
   }, []);
 
   const playItemSound = useCallback(() => {
-    const audio = new Audio('/each_item_sound.mp3');
+    const audio = new Audio(`${import.meta.env.BASE_URL}each_item_sound.mp3`);
     audio.volume = 0.4;
     audio.play().catch(err => console.warn("Item sound blocked:", err));
   }, []);
 
   const playCompleteSound = useCallback(() => {
-    const audio = new Audio('/complete_sound.mp3');
+    const audio = new Audio(`${import.meta.env.BASE_URL}complete_sound.mp3`);
     audio.volume = 0.6;
     audio.play().catch(err => console.warn("Complete sound blocked:", err));
   }, []);
