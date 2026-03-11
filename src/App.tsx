@@ -30,11 +30,13 @@ interface RoutineItem {
 }
 
 const DEFAULT_ROUTINE: RoutineItem[] = [
-  { id: '1', text: 'Skincare routine', completed: false },
-  { id: '2', text: 'Read for 20 minutes', completed: false },
-  { id: '3', text: 'Journaling', completed: false },
-  { id: '4', text: 'No screens 30m before bed', completed: false },
-  { id: '5', text: 'Set alarm for tomorrow', completed: false },
+  { id: '1', text: 'Shower + teeth', completed: false },
+  { id: '2', text: 'Make the bed', completed: false },
+  { id: '3', text: 'Talking to Mom', completed: false },
+  { id: '4', text: "Brush Mimi's teeth", completed: false },
+  { id: '5', text: 'Journal', completed: false },
+  { id: '6', text: 'Read 10 min', completed: false },
+  { id: '7', text: 'No screens 30m before bed', completed: false },
 ];
 
 export default function App() {
@@ -116,13 +118,13 @@ export default function App() {
   }, []);
 
   const playItemSound = useCallback(() => {
-    const audio = new Audio('/each item sound.mp3');
+    const audio = new Audio('/each_item_sound.mp3');
     audio.volume = 0.4;
     audio.play().catch(err => console.warn("Item sound blocked:", err));
   }, []);
 
   const playCompleteSound = useCallback(() => {
-    const audio = new Audio('/complete sound.mp3');
+    const audio = new Audio('/complete_sound.mp3');
     audio.volume = 0.6;
     audio.play().catch(err => console.warn("Complete sound blocked:", err));
   }, []);
